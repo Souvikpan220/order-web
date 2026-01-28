@@ -2,157 +2,51 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Premium Dark UI</title>
+<title>SMM Shop</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Inter', sans-serif;
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter}
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#1b1b1b,#000);
+  display:flex;justify-content:center;align-items:center;color:#fff
 }
-
-body {
-  min-height: 100vh;
-  background: radial-gradient(circle at top, #1b1b1b, #000);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.container{
+  width:95%;max-width:1300px;height:90vh;
+  background:#000;border-radius:26px;position:relative;overflow:hidden
 }
-
-/* Main glass card */
-.container {
-  width: 95%;
-  max-width: 1300px;
-  height: 90vh;
-  background: #000;
-  border-radius: 28px;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 40px 120px rgba(0,0,0,0.9);
-}
-
-/* Liquid background */
-.liquid {
-  position: absolute;
-  inset: 0;
+.liquid{
+  position:absolute;inset:0;
   background:
-    radial-gradient(40% 60% at 20% 70%, rgba(255,255,255,0.12), transparent 60%),
-    radial-gradient(50% 50% at 80% 30%, rgba(255,255,255,0.1), transparent 65%);
-  filter: blur(50px);
-  animation: flow 12s ease-in-out infinite alternate;
+    radial-gradient(40% 60% at 20% 70%,rgba(255,255,255,.12),transparent),
+    radial-gradient(50% 50% at 80% 30%,rgba(255,255,255,.1),transparent);
+  filter:blur(60px)
 }
-
-@keyframes flow {
-  from { transform: translateY(0px); }
-  to { transform: translateY(-40px); }
+.hero{
+  position:relative;z-index:2;height:100%;
+  display:flex;flex-direction:column;justify-content:center;align-items:center
 }
-
-/* Navbar */
-.nav {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 24px 36px;
-  color: #ccc;
+.actions{display:flex;gap:28px}
+.main-btn{
+  padding:22px 40px;font-size:18px;border-radius:16px;
+  background:#0e0e0e;border:1px solid #222;color:#fff;cursor:pointer
 }
-
-.nav .logo {
-  font-weight: 600;
-  font-size: 18px;
+.modal{
+  position:fixed;inset:0;background:rgba(0,0,0,.75);
+  display:none;justify-content:center;align-items:center;z-index:50
 }
-
-.nav .links {
-  display: flex;
-  gap: 26px;
-  font-size: 14px;
+.box{
+  width:90%;max-width:420px;background:#070707;
+  border:1px solid #222;border-radius:20px;padding:26px
 }
-
-.nav .btn {
-  background: #111;
-  border: 1px solid #222;
-  padding: 10px 16px;
-  border-radius: 999px;
-  font-size: 13px;
-  cursor: pointer;
+.option,input,button{
+  width:100%;padding:14px;margin-bottom:12px;
+  border-radius:12px;background:#111;border:1px solid #222;color:#fff
 }
-
-/* Hero */
-.hero {
-  position: relative;
-  z-index: 2;
-  height: calc(100% - 80px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: white;
-}
-
-.hero h1 {
-  font-size: clamp(40px, 6vw, 78px);
-  font-weight: 800;
-  line-height: 1.05;
-  margin-bottom: 20px;
-}
-
-.hero p {
-  max-width: 560px;
-  color: #aaa;
-  font-size: 15px;
-  margin-bottom: 40px;
-}
-
-/* Buttons */
-.actions {
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.action-btn {
-  min-width: 220px;
-  padding: 18px 28px;
-  border-radius: 14px;
-  font-size: 16px;
-  font-weight: 600;
-  background: linear-gradient(145deg, #111, #050505);
-  border: 1px solid #222;
-  color: white;
-  cursor: pointer;
-  transition: 0.3s ease;
-}
-
-.action-btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 15px 40px rgba(255,255,255,0.08);
-}
-
-/* Footer logos */
-.footer {
-  position: absolute;
-  bottom: 28px;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  gap: 50px;
-  color: #666;
-  font-size: 14px;
-  z-index: 2;
-}
-
-@media(max-width: 768px) {
-  .actions {
-    gap: 16px;
-  }
-}
+button{cursor:pointer;background:#fff;color:#000;font-weight:600}
+.small{color:#aaa;font-size:13px}
 </style>
 </head>
 
@@ -160,39 +54,92 @@ body {
 
 <div class="container">
   <div class="liquid"></div>
-
-  <div class="nav">
-    <div class="logo">Portfolite</div>
-    <div class="links">
-      <span>Services</span>
-      <span>Projects</span>
-      <span>Testimonials</span>
-      <span>Contact</span>
-    </div>
-    <div class="btn">Get for Free</div>
-  </div>
-
   <div class="hero">
-    <h1>Branding that you<br>need Indeed</h1>
-    <p>
-      Elevate your brand with custom identity and bold visuals.
-      Strategic design solutions that stand out.
-    </p>
-
+    <h1>Boost Your TikTok</h1>
     <div class="actions">
-      <button class="action-btn">🔥 Button One</button>
-      <button class="action-btn">⚡ Button Two</button>
-      <button class="action-btn">💎 Button Three</button>
+      <button class="main-btn" onclick="openServices()">TikTok</button>
+      <button class="main-btn" disabled>Instagram</button>
+      <button class="main-btn" disabled>YouTube</button>
     </div>
-  </div>
-
-  <div class="footer">
-    <span>Opal</span>
-    <span>Dune</span>
-    <span>Oasis</span>
-    <span>Asterisk</span>
   </div>
 </div>
+
+<div class="modal" id="serviceModal">
+  <div class="box">
+    <h3>Select Service</h3>
+    <div class="option" onclick="selectService('views')">Views</div>
+    <div class="option" onclick="selectService('likes')">Likes</div>
+    <div class="option" onclick="selectService('followers')">Followers</div>
+    <div class="option" onclick="selectService('shares')">Shares</div>
+    <div class="option" onclick="selectService('comments')">Comments</div>
+  </div>
+</div>
+
+<div class="modal" id="orderModal">
+  <div class="box">
+    <h3 id="title"></h3>
+    <input id="qty" type="number" placeholder="Quantity" oninput="calc()">
+    <input id="link" placeholder="TikTok link">
+    <div class="small" id="price"></div>
+    <button onclick="createOrder()">Proceed to Pay</button>
+  </div>
+</div>
+
+<div class="modal" id="payModal">
+  <div class="box">
+    <h3>Send Payment</h3>
+    <p class="small">Send EXACT amount (Litecoin)</p>
+    <p id="amountLTC"></p>
+    <p class="small">Address:</p>
+    <p style="word-break:break-all">
+      LSEzeFUUKDx1yH73jmTKnDCqfuz9zKdG81
+    </p>
+    <p class="small">Waiting for payment (30 mins)</p>
+  </div>
+</div>
+
+<script>
+const PRICES={
+  views:{price:0.00020,min:100},
+  likes:{price:0.00035,min:100},
+  followers:{price:0.001,min:100},
+  shares:{price:0.00025,min:100},
+  comments:{price:0.00085,min:50}
+};
+
+let service="",usd=0;
+
+function openServices(){
+  serviceModal.style.display="flex";
+}
+function selectService(s){
+  service=s;
+  serviceModal.style.display="none";
+  title.innerText="TikTok "+s;
+  orderModal.style.display="flex";
+}
+function calc(){
+  const q=+qty.value;
+  if(q<PRICES[service].min){
+    price.innerText="Minimum: "+PRICES[service].min;
+    return;
+  }
+  usd=(q*PRICES[service].price).toFixed(4);
+  price.innerText="Price: $"+usd;
+}
+async function createOrder(){
+  const res=await fetch("/api/check-ltc",{method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      service,qty:qty.value,link:link.value,usd
+    })
+  });
+  const data=await res.json();
+  orderModal.style.display="none";
+  amountLTC.innerText=data.ltc+" LTC";
+  payModal.style.display="flex";
+}
+</script>
 
 </body>
 </html>
